@@ -41,7 +41,7 @@ window.MADAM = {
   },
   bonusSets: { itogi: ["guest", "lesson", "disc"], year: ["call", "lesson", "disc"], desk: ["lesson", "guest", "disc"], bilet: ["call", "guest", "friend"], toefl: ["call", "lesson", "disc"], pass: ["call", "second", "lesson"] },
   /* реквизиты для документов. Удобнее вписать их в файл nastroyki.js: он один на все страницы */
-  legal: { fio: "Алагирова Даяна Анзоровна", fioR: "Алагировой Даяны Анзоровны", fioD: "Алагировой Даяне Анзоровне", inn: "072197775843", email: "", city: "Кабардино-Балкарская Республика", date: "21 декабря 2026 года" },
+  legal: { fio: "Алагирова Даяна Анзоровна", fioR: "Алагировой Даяны Анзоровны", fioD: "Алагировой Даяне Анзоровне", inn: "072197775843", email: "dayana@madamsecurite.ru", email2: "securite.editorial@gmail.com", city: "Кабардино-Балкарская Республика", date: "21 декабря 2026 года" },
   codes: { bilet: "БИЛЕТ", desk: "ДЕЖУРСТВО", year: "ИТОГИ", itogi: "ЁЛКА", toefl: "TOEFL", pass: "ПАСПОРТ" }  // кодовые слова в сообщениях
 };
 </script>
@@ -636,7 +636,7 @@ politika: { s: "Политика конфиденциальности", t: "По
 Списки участников и записи о занятиях хранятся в базах данных на территории Российской Федерации.
 ## 6. Кому данные могут передаваться
 Оператор не продаёт и не публикует данные. В минимально необходимом объёме они могут обрабатываться сервисами, без которых занятия невозможны: почтой, видеосвязью, облачным хранилищем, банком или платёжным сервисом, а также ФНС России при формировании чека. Актуальный перечень Оператор сообщит по запросу.
-Если вы пишете в Instagram, сообщение проходит через серверы компании Meta за пределами России, и вы отправляете его туда по собственному выбору. Чтобы этого избежать, напишите на {email}.
+Если вы пишете в Instagram, сообщение проходит через серверы компании Meta за пределами России, и вы отправляете его туда по собственному выбору. Письма на адрес Gmail обрабатывает компания Google, тоже за пределами России. Чтобы этого избежать, напишите на {mail1}.
 ## 7. Дети и подростки
 Сведения о лицах младше восемнадцати лет обрабатываются с согласия родителя или иного законного представителя.
 ## 8. Сколько хранятся данные
@@ -701,7 +701,7 @@ podarki: { s: "Правила подарков", t: "Правила подарк
 };
 const docHtml = k => {
   const M = window.MADAM, L = M.legal, D = DOCS[k], miss = t => `<mark>[${t}]</mark>`, bon = Object.values(M.bonus).map(b => `- ${b[1]}. ${b[2]} ${b[3]}`).join("\n");
-  const fill = t => t.replace(/\{fioR\}/g, L.fioR ? esc(L.fioR) : "{fio}").replace(/\{fioD\}/g, L.fioD ? esc(L.fioD) : "{fio}").replace(/\{fio\}/g, L.fio ? esc(L.fio) : "Алагирова Даяна " + miss("отчество")).replace(/\{inn\}/g, L.inn ? esc(L.inn) : miss("ИНН")).replace(/\{email\}/g, L.email ? esc(L.email) : miss("почта")).replace(/\{city\}/g, L.city ? esc(L.city) : miss("регион")).replace(/\{days\}/g, M.bonusDays);
+  const fill = t => t.replace(/\{fioR\}/g, L.fioR ? esc(L.fioR) : "{fio}").replace(/\{fioD\}/g, L.fioD ? esc(L.fioD) : "{fio}").replace(/\{fio\}/g, L.fio ? esc(L.fio) : "Алагирова Даяна " + miss("отчество")).replace(/\{inn\}/g, L.inn ? esc(L.inn) : miss("ИНН")).replace(/\{mail1\}/g, L.email ? esc(L.email) : miss("почта")).replace(/\{email\}(?= или)/g, L.email ? esc([L.email, L.email2].filter(Boolean).join(", ")) : miss("почта")).replace(/\{email\}/g, L.email ? esc([L.email, L.email2].filter(Boolean).join(" или ")) : miss("почта")).replace(/\{city\}/g, L.city ? esc(L.city) : miss("регион")).replace(/\{days\}/g, M.bonusDays);
   let ul = 0, h = ""; for (const s of D.b.replace("{bonus}", bon).split("\n")) { const li = s.startsWith("- "); if (li !== !!ul) { h += li ? "<ul>" : "</ul>"; ul = li; } h += li ? `<li>${fill(s.slice(2))}</li>` : s.startsWith("## ") ? `<h3>${s.slice(3)}</h3>` : `<p>${fill(s)}</p>`; } return `<h2>${D.t}</h2><p class="dd">Редакция от ${esc(L.date)}</p>${h}${ul ? "</ul>" : ""}`;
 };
 function docsOn() {
@@ -920,7 +920,7 @@ function shell(o = {}) {
   if (f) f.innerHTML = `<div class="wrap"><div class="cols"><div class="fs">${wax("", "Печать Madam Securité")}<p><b>Madam Securité</b><br>Даяна Алагирова<br>Международные отношения с характером.</p></div>
   <nav aria-label="Контакты"><a href="https://ig.me/m/${M.instagram}" target="_blank" rel="noopener">Написать мне: @${M.instagram}</a><a href="https://instagram.com/${M.instagramBrand}" target="_blank" rel="noopener">Instagram*: @${M.instagramBrand}</a><a href="https://t.me/${M.telegramChannel}" target="_blank" rel="noopener">Telegram: @${M.telegramChannel}</a></nav></div>
   <nav class="docs" aria-label="Документы">${Object.entries(DOCS).map(([k, d]) => `<a href="#${k}">${d.s}</a>`).join("")}</nav>
-  <small>${LG.fio ? esc(LG.fio) : "Алагирова Даяна " + need("", "отчество")}, плательщик налога на профессиональный доход, ИНН ${need(LG.inn, "вписать ИНН")}. Почта для обращений: ${need(LG.email, "вписать почту")}. 12+</small>
+  <small>${LG.fio ? esc(LG.fio) : "Алагирова Даяна " + need("", "отчество")}, плательщик налога на профессиональный доход, ИНН ${need(LG.inn, "вписать ИНН")}. Почта для обращений: ${need([LG.email, LG.email2].filter(Boolean).join(" или "), "вписать почту")}. 12+</small>
   <small>Всё, что вы здесь пишете, остаётся только в вашем браузере. Страница ничего не собирает и никуда не отправляет. Чтобы стереть записи, <button data-wipe>нажмите здесь</button>. <button data-sn></button>${o.credit ? " " + o.credit : ""}</small>
   <small>* Instagram принадлежит компании Meta, которая признана в России экстремистской организацией и запрещена.</small></div>`;
   $("[data-wipe]")?.addEventListener("click", e => { if (e.target.dataset.s) { try { Object.keys(localStorage).filter(k => k.startsWith("madam.")).forEach(k => localStorage.removeItem(k)); } catch {} location.reload(); } else { e.target.dataset.s = 1; e.target.textContent = "точно стереть всё?"; } });
