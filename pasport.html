@@ -264,6 +264,15 @@ body:has(#game:not([hidden]),#shift:not([hidden]),#run:not([hidden])):has(#fun[h
 
 .deal{margin-top:22px;background:#FFFDF8;color:#2A1519;border:2px solid #C9A14A;border-radius:14px;padding:18px 22px;box-shadow:0 8px 22px rgba(60,20,30,.08)}.deal .kick{font:500 12px var(--mono,monospace);letter-spacing:.14em;text-transform:uppercase;color:#8F162D;margin:0 0 4px}.deal h3{margin:0 0 8px;font-size:22px}.deal ul{margin:0 0 10px;padding-left:20px;line-height:1.5}.deal dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0 0 10px}.deal dt{font-weight:600;color:#6B0F21}.deal dd{margin:0}.deal .dl1{margin:0;font-size:15px;color:#4A3036}
 @media(max-width:520px){.deal dl{grid-template-columns:1fr}.deal dd{margin-bottom:6px}}
+
+
+.mode2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 4px;max-width:520px}
+.mode2 a{display:grid;gap:3px;align-content:start;min-height:72px;padding:11px 13px 12px;border-radius:14px;border:2px solid var(--mb,#B23A55);background:rgba(255,255,255,.88);color:var(--mi,#3C1B33);text-decoration:none;line-height:1.25;position:relative;transition:transform .15s}
+.mode2 a:active{transform:scale(.98)}
+.mode2 b{font:700 18px/1.15 var(--head,serif)}.mode2 span{font-size:14px;opacity:.85}
+.mode2 a[aria-current]{background:var(--mb,#B23A55);color:var(--mo,#fff);box-shadow:0 8px 20px rgba(60,20,40,.18)}
+.mode2 a[aria-current]::after{content:"вы здесь";position:absolute;top:-10px;right:10px;font:700 12px/1 var(--mono,monospace);letter-spacing:.04em;background:var(--mo,#fff);color:var(--mb,#B23A55);border:1.5px solid var(--mb,#B23A55);padding:3px 7px;border-radius:99px}
+.mode2 a:not([aria-current]) b::after{content:" →"}
 </style>
 <style>
 body{--snow:#fff;--au:#E3BE7A;background:#12494F;color:#EAF3EE}
